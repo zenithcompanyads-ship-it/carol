@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zenith × Carol Paranhos — Estratégia de Conteúdo Jurídico</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A0;
+    --gold-dark: #8B6F2E;
+    --black: #0D0D0D;
+    --off-white: #F5F2EC;
+    --warm-gray: #9A9490;
+    --surface: #1A1814;
+    --surface2: #242018;
+    --text-muted: #7A756E;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(12px);
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .nav-badge {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 5px 14px;
+    border-radius: 2px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 6rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    max-width: 820px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.9s 0.35s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--warm-gray);
+    max-width: 520px;
+    line-height: 1.75;
+    animation: fadeUp 0.9s 0.5s ease both;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: var(--black);
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 36px;
+    border-radius: 2px;
+    animation: fadeUp 0.9s 0.65s ease both;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .hero-line {
+    position: absolute;
+    right: 4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 40vh;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    opacity: 0.3;
+    animation: fadeIn 1.5s 0.8s ease both;
+  }
+
+  /* ── DIVIDER ── */
+  .divider-line {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.3), transparent);
+    margin: 0 4rem;
+  }
+
+  /* ── SECTION ── */
+  section {
+    padding: 6rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    max-width: 700px;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── INTRO BLOCK ── */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .intro-text p {
+    color: var(--warm-gray);
+    font-size: 1rem;
+    line-height: 1.85;
+    margin-bottom: 1.2rem;
+  }
+
+  .intro-text strong { color: var(--off-white); font-weight: 500; }
+
+  .stat-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    padding: 1.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    color: var(--gold);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .stat-desc {
+    font-size: 13px;
+    color: var(--warm-gray);
+    margin-top: 4px;
+  }
+
+  /* ── CONTENT CARDS ── */
+  .pautas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .pauta-card {
+    background: var(--surface);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 4px;
+    padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .pauta-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-3px);
+  }
+
+  .pauta-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .pauta-tag {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .pauta-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.35;
+    margin-bottom: 1rem;
+    color: var(--off-white);
+  }
+
+  .pauta-hook {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    padding-left: 1rem;
+    border-left: 1px solid rgba(201,168,76,0.25);
+    font-style: italic;
+    margin-bottom: 1.2rem;
+  }
+
+  .roteiro-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .step {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: var(--warm-gray);
+    line-height: 1.6;
+  }
+
+  .step-label {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 3px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .step-label.dev { color: #6AB1E8; background: rgba(106,177,232,0.08); border-color: rgba(106,177,232,0.2); }
+  .step-label.cta { color: #D48FA0; background: rgba(212,143,160,0.08); border-color: rgba(212,143,160,0.2); }
+
+  /* ── METODOLOGIA ── */
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .method-item {
+    padding: 2rem;
+    border-top: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .method-icon {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .method-title {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+    color: var(--off-white);
+  }
+
+  .method-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── PROPOSTA ── */
+  .proposta-box {
+    background: var(--surface2);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 3.5rem 4rem;
+    max-width: 780px;
+    margin: 3rem auto 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .proposta-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .proposta-box h3 {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+  }
+
+  .proposta-box h3 em { font-style: italic; color: var(--gold); }
+
+  .proposta-box p {
+    color: var(--warm-gray);
+    font-size: 0.95rem;
+    max-width: 520px;
+    margin: 0 auto 2rem;
+    line-height: 1.8;
+  }
+
+  .proposta-btn {
+    display: inline-block;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 14px 40px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .proposta-btn:hover { background: var(--gold); color: var(--black); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem 4rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1;
+    position: relative;
+  }
+
+  footer .logo { font-family: var(--serif); color: var(--gold); letter-spacing: 0.15em; font-size: 1rem; }
+  footer .copy { font-size: 12px; color: var(--text-muted); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 0.3; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav, .hero, section, footer { padding-left: 2rem; padding-right: 2rem; }
+    .intro-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .pautas-grid { grid-template-columns: 1fr; }
+    .method-grid { grid-template-columns: 1fr; }
+    .proposta-box { padding: 2.5rem 2rem; }
+    .hero-line { display: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Zenith</div>
+  <div class="nav-badge">Estratégia · Direito Agrário</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Projeto exclusivo · Dra. Carol Paranhos</p>
+  <h1>Conteúdo jurídico que<br><em>posiciona. Atrai. Converte.</em></h1>
+  <p class="hero-sub">Selecionamos as pautas mais relevantes do direito agrário brasileiro dos últimos dias e transformamos em roteiros prontos para o seu Instagram — com hook, desenvolvimento e CTA.</p>
+  <a href="#pautas" class="hero-cta">Ver as 4 pautas →</a>
+  <div class="hero-line"></div>
+</section>
+
+<div class="divider-line"></div>
+
+<!-- INTRO -->
+<section>
+  <div class="section-label">Contexto</div>
+  <h2 class="section-title">Por que direito agrário<br>no Instagram <em>funciona agora</em></h2>
+
+  <div class="intro-grid">
+    <div class="intro-text reveal">
+      <p>O agronegócio brasileiro está em um momento de alta judicialização. Produtores rurais, arrendatários e credores estão enfrentando situações jurídicas inéditas — e buscando respostas online antes de contratar qualquer advogado.</p>
+      <p>Quem aparecer com <strong>conteúdo claro, atual e de autoridade</strong> nesse momento captura uma audiência extremamente qualificada e com alto poder aquisitivo.</p>
+      <p>Este material foi construído pela <strong>Zenith</strong> com curadoria em tempo real dos principais portais jurídicos: direitoagrario.com, direitorural.com.br, Migalhas, ConJur e CNJ — apenas conteúdos dos últimos 3 dias.</p>
+    </div>
+    <div class="stat-stack reveal">
+      <div class="stat-card">
+        <div class="stat-num">+45%</div>
+        <div class="stat-desc">Aumento nos pedidos de recuperação judicial no agronegócio em 2025, segundo Serasa Experian</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">216</div>
+        <div class="stat-desc">Provimento CNJ publicado em março/2026 — norma que uniformiza recuperação judicial de produtores rurais em todo o país</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-desc">Roteiros prontos com hook, desenvolvimento e CTA — baseados em decisões e normas reais desta semana</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<!-- PAUTAS -->
+<section id="pautas">
+  <div class="section-label">Roteiros</div>
+  <h2 class="section-title">As 4 pautas selecionadas<br>para a <em>sua próxima semana</em></h2>
+
+  <div class="pautas-grid">
+
+    <!-- PAUTA 1 -->
+    <div class="pauta-card reveal">
+      <div class="pauta-num">01</div>
+      <div class="pauta-tag">CNJ · Provimento 216/2026 · março 2026</div>
+      <div class="pauta-title">O CNJ acaba de criar novas regras para recuperação judicial de produtores rurais</div>
+      <div class="pauta-hook">"Se você é produtor rural ou trabalha com agronegócio, essa decisão do CNJ muda tudo sobre recuperação judicial. E muita gente ainda não sabe."</div>
+      <div class="roteiro-steps">
+        <div class="step">
+          <span class="step-label">Hook</span>
+          <span>Questiona o produtor rural ou o operador do direito sobre uma mudança que afeta diretamente a rotina deles</span>
+        </div>
+        <div class="step">
+          <span class="step-label dev">Dev</span>
+          <span>3 pontos práticos: perícia com geoprocessamento antes da RJ; CPR com entrega física fora do processo; dívidas de terra comprada nos últimos 3 anos excluídas</span>
+        </div>
+        <div class="step">
+          <span class="step-label cta">CTA</span>
+          <span>"Você tem dívida rural ou assiste clientes com crédito no campo? Me chama no direct que eu explico como isso afeta o seu caso."</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUTA 2 -->
+    <div class="pauta-card reveal">
+      <div class="pauta-num">02</div>
+      <div class="pauta-tag">STJ · 3ª Turma · decisão recente</div>
+      <div class="pauta-title">Perdeu a propriedade na justiça? Seu arrendatário também perde o contrato</div>
+      <div class="pauta-hook">"Você arrendou uma terra e o dono perdeu a propriedade na justiça. O que acontece com o seu contrato? O STJ acabou de responder."</div>
+      <div class="roteiro-steps">
+        <div class="step">
+          <span class="step-label">Hook</span>
+          <span>Cenário de risco concreto para quem arrenda — cria urgência e curiosidade imediata</span>
+        </div>
+        <div class="step">
+          <span class="step-label dev">Dev</span>
+          <span>STJ: extinção automática do arrendamento sem sub-rogação. Impacta arrendatário, credor com garantia sobre fazenda e quem negocia sem due diligence</span>
+        </div>
+        <div class="step">
+          <span class="step-label cta">CTA</span>
+          <span>"Você tem contrato de arrendamento em vigor? Salva esse post e me chama. Vou te mostrar o que checar antes que seja tarde."</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUTA 3 -->
+    <div class="pauta-card reveal">
+      <div class="pauta-num">03</div>
+      <div class="pauta-tag">CPR · Crédito rural · alerta prático</div>
+      <div class="pauta-title">CPR autônoma com revendas: o risco de pagar duas vezes sem saber</div>
+      <div class="pauta-hook">"Produtor rural que renegocia dívida com revenda assinando CPR pode estar criando um segundo credor — sem nem perceber."</div>
+      <div class="roteiro-steps">
+        <div class="step">
+          <span class="step-label">Hook</span>
+          <span>Alerta de risco imediato — específico para o produtor rural que faz renegociações informais com revendas</span>
+        </div>
+        <div class="step">
+          <span class="step-label dev">Dev</span>
+          <span>CPR é título de crédito circulável. Após quitação com revenda, o título pode ser cobrado por terceiro de boa-fé. Como se proteger: cláusula de não-endosso + quitação formal do título</span>
+        </div>
+        <div class="step">
+          <span class="step-label cta">CTA</span>
+          <span>"Você já usou CPR para renegociar dívida com revenda? Comenta aqui QUERO SABER MAIS que eu explico como blindar essa operação."</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUTA 4 -->
+    <div class="pauta-card reveal">
+      <div class="pauta-num">04</div>
+      <div class="pauta-tag">STJ · Impenhorabilidade · inventário</div>
+      <div class="pauta-title">Espólio não pode alegar impenhorabilidade da pequena propriedade rural</div>
+      <div class="pauta-hook">"Muita família acha que a pequena propriedade rural está protegida de penhora em inventário. O STJ mostrou que isso nem sempre é verdade."</div>
+      <div class="roteiro-steps">
+        <div class="step">
+          <span class="step-label">Hook</span>
+          <span>Quebra de crença comum — o familiar que "sabia" que estava protegido descobre que não está</span>
+        </div>
+        <div class="step">
+          <span class="step-label dev">Dev</span>
+          <span>Impenhorabilidade é direito personalíssimo do agricultor. Com a morte, o espólio não herda essa proteção. Credores do falecido podem penhorar a propriedade durante o inventário</span>
+        </div>
+        <div class="step">
+          <span class="step-label cta">CTA</span>
+          <span>"Tem inventário na família com imóvel rural? Não espera o credor bater na porta. Me chama no direct antes que isso se torne um problema maior."</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<!-- METODOLOGIA -->
+<section>
+  <div class="section-label">Como funciona</div>
+  <h2 class="section-title reveal">A <em>metodologia Zenith</em><br>de curadoria jurídica</h2>
+
+  <div class="method-grid">
+    <div class="method-item reveal">
+      <div class="method-icon">I.</div>
+      <div class="method-title">Curadoria em tempo real</div>
+      <div class="method-desc">Monitoramos diariamente os principais portais de direito agrário — STJ, CNJ, Migalhas, direitoagrario.com, direitorural.com.br — e filtramos apenas o que tem potencial de engajamento real.</div>
+    </div>
+    <div class="method-item reveal">
+      <div class="method-icon">II.</div>
+      <div class="method-title">Tradução para audiência</div>
+      <div class="method-desc">Cada decisão judicial ou norma regulatória é destrinchada em linguagem acessível, sem perder a precisão técnica. O produtor rural entende. O advogado aprecia.</div>
+    </div>
+    <div class="method-item reveal">
+      <div class="method-icon">III.</div>
+      <div class="method-title">Roteiro com estrutura de conversão</div>
+      <div class="method-desc">Hook que para o scroll. Desenvolvimento que gera autoridade. CTA que direciona para o DM ou WhatsApp. Cada post tem um objetivo claro: transformar seguidor em cliente potencial.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<!-- PROPOSTA -->
+<section>
+  <div class="proposta-box reveal">
+    <h3>Pronta para <em>começar</em>, Dra. Carol?</h3>
+    <p>Este é um projeto desenvolvido pela Zenith especialmente para o seu posicionamento no direito agrário. Os roteiros acima são a sua primeira semana de conteúdo — com autoridade, relevância e timing perfeito.</p>
+    <a href="https://wa.me" class="proposta-btn">Falar com a Zenith</a>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">ZENITH</div>
+  <div class="copy">Projeto exclusivo · Dra. Carol Paranhos · 2026</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
